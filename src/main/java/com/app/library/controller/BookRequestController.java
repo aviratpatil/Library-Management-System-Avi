@@ -4,8 +4,10 @@ package com.app.library.controller;
 
 import com.app.library.model.BookRequest;
 import com.app.library.model.Book;
+import com.app.library.model.User;
 import com.app.library.service.BookRequestService;
 import com.app.library.service.BookService;
+import com.app.library.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +22,9 @@ public class BookRequestController {
 
     @Autowired
     private BookService bookService;
+
+    @Autowired
+    private UserRepository userRepository;
         // Librarian: Get all pending book requests
         @GetMapping
         public ResponseEntity<?> getAllPendingRequests() {
@@ -37,7 +42,11 @@ public class BookRequestController {
         if (book.getAvailableCopies() <= 0) {
             return ResponseEntity.badRequest().body("Book is not available");
         }
-        BookRequest req = new BookRequest(request.bookId, request.username);
+        User user = userRepository.findByUsername(request.username).orElse(null);
+        if (user == null) {
+            return ResponseEntity.badRequest().body("Invalid username");
+        }
+        BookRequest req = new BookRequest(book, user);
         bookRequestService.saveRequest(req);
         return ResponseEntity.ok("Book request submitted for librarian approval.");
     }

@@ -51,4 +51,13 @@ public class BookRequest {
     public void setNotified(boolean notified) { this.notified = notified; }
     public Status getStatus() { return status; }
     public void setStatus(Status status) { this.status = status; }
+
+    // Helper methods for REST API compatibility
+    public Long getBookId() {
+        return book != null ? book.getId() : null;
+    }
+
+    public String getUsername() {
+        return user != null ? user.getUsername() : null;
+    }
 }

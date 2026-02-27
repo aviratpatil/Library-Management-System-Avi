@@ -34,6 +34,11 @@ class LibraryServiceIntegrationTest {
 
         User user = new User();
         user.setName("Alice");
+        user.setUsername("alice123");
+        user.setPassword("secret");
+        user.setEmail("alice@example.com");
+        user.setRole("MEMBER");
+        user.setPhoneNumber("123456789");
         user = memberRepository.save(user);
 
         BorrowingRecord record = new BorrowingRecord();

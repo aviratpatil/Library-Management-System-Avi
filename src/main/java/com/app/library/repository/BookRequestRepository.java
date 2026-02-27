@@ -8,7 +8,7 @@ import java.util.List;
 
 @Repository
 public interface BookRequestRepository extends JpaRepository<BookRequest, Long> {
-    List<BookRequest> findByBookIdAndNotifiedFalse(Long bookId);
-    List<BookRequest> findByUsernameAndNotifiedFalse(String username);
+    List<BookRequest> findByBook_IdAndNotifiedFalse(Long bookId);
+    List<BookRequest> findByUser_UsernameAndNotifiedFalse(String username);
     List<BookRequest> findByStatus(com.app.library.model.BookRequest.Status status);
 }

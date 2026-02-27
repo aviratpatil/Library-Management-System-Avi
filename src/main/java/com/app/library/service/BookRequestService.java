@@ -33,11 +33,11 @@ public class BookRequestService {
     }
 
     public List<BookRequest> getPendingRequestsForBook(Long bookId) {
-        return bookRequestRepository.findByBookIdAndNotifiedFalse(bookId);
+        return bookRequestRepository.findByBook_IdAndNotifiedFalse(bookId);
     }
 
     public List<BookRequest> getPendingRequestsForUser(String username) {
-        return bookRequestRepository.findByUsernameAndNotifiedFalse(username);
+        return bookRequestRepository.findByUser_UsernameAndNotifiedFalse(username);
     }
 
     public List<BookRequest> getAllPendingRequests() {
